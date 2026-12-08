@@ -2,12 +2,10 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import data from "@/data/data.json";
 import { collections, heroSlides, testimonials, thumbOf } from "@/data/catalog";
-import { ArrowRight, ArrowLeft, ArrowUpRight, Grid2X2, CircleHelp, MessageCircle, X, Plus } from "lucide-react";
+import { ArrowRight, ArrowLeft, ArrowUpRight, Grid2X2, MessageCircle, X, Plus } from "lucide-react";
 
 const SITE = Astro.site ?? new URL("https://studioohana.com");
 const digits = data.company.contact.phone.replace(/\D/g, "");
-const localNumber = digits.slice(-10);
-const phoneDisplay = `${localNumber.slice(0, 3)} ${localNumber.slice(3, 6)} ${localNumber.slice(6)}`;
 const whatsappBase = `https://wa.me/${digits}`;
 const wa = (message: string) => `${whatsappBase}?text=${encodeURIComponent(message)}`;
 const waGeneral = wa("Hola, Studio Ohana. Me gustaría cotizar un producto personalizado.");
@@ -24,7 +22,6 @@ const galleryPayload = {
   collections: Object.fromEntries(collections.map((collection) => [collection.id, { label: collection.label, items: collection.items.map(({ src, thumb, alt, label }) => ({ src, thumb, alt, label })) }])),
   testimonials: { label: "Clientes", items: testimonials.map(({ src, alt, caption }) => ({ src, thumb: src, alt, label: caption ?? "Cliente de Studio Ohana" })) },
 };
-const year = new Date().getFullYear();
 ---
 
 <BaseLayout>
@@ -34,28 +31,26 @@ const year = new Date().getFullYear();
     <nav class="glass-nav" id="main-nav" aria-label="Navegación principal">
       <a href="#inicio" data-nav="inicio" class="nav-home is-active" aria-label="Studio Ohana, inicio" aria-current="location"><span class="nav-logo"><img src={data.company.logo} alt="" width="2000" height="2000" /></span></a>
       <a href="#catalogo" data-nav="catalogo" aria-label="Catálogo"><Grid2X2 size={19} strokeWidth={1.5} /><span>Catálogo</span></a>
-      <a href="#preguntas" data-nav="preguntas" aria-label="Preguntas frecuentes"><CircleHelp size={19} strokeWidth={1.5} /><span>Preguntas</span></a>
-      <a href={waGeneral} target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp"><MessageCircle size={19} strokeWidth={1.5} /><span>WhatsApp</span></a>
+      <a href="#contacto"><MessageCircle size={19} strokeWidth={1.5} /><span>Contacto</span></a>
     </nav>
   </header>
 
   <main id="contenido">
-    <section class="hero" id="inicio" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title"><span class="hero-names">{heroSlides.map((slide, index) => <span class:list={["hero-name", { "is-active": index === 0 }]} data-hero-name={index} aria-hidden={index !== 0}>{slide.name}</span>)}</span><em>con tu diseño.</em></h1>
-        <p class="hero-lead">Playeras, tazas, termos y más, personalizados con tu diseño.</p>
-        <div class="hero-actions">
-<a class="button button-ghost" href="#catalogo">Ver catálogo <ArrowRight size={17} /></a>
-        </div>
+    <section class="brand-hero" id="inicio" aria-labelledby="brand-title">
+      <h1 id="brand-title">
+        <img src={data.company.logo} alt="Studio Ohana" width="2000" height="2000" fetchpriority="high" />
+      </h1>
+    </section>
 
+    <section class="hero" id="personalizados" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h2 id="hero-title"><span class="hero-names">{heroSlides.map((slide, index) => <span class:list={["hero-name", { "is-active": index === 0 }]} data-hero-name={index} aria-hidden={index !== 0}>{slide.name}</span>)}</span><em>con tu diseño.</em></h2>
+        <p class="hero-lead">Playeras, tazas, termos y más, personalizados con tu diseño.</p>
       </div>
 
       <div class="hero-visual">
-        <span class="hero-disc" aria-hidden="true"></span>
         {heroSlides.map((slide, index) => (
           <div class:list={["hero-slide", { "is-active": index === 0 }]} data-hero-slide={index} aria-hidden={index !== 0}>
-            <figure class="hero-card hero-card-back"><img src={thumbOf(slide.back.src)} alt="" width="640" height={Math.round(640 * slide.back.height / slide.back.width)} /></figure>
-            <figure class="hero-card hero-card-side"><img src={thumbOf(slide.side.src)} alt="" width="640" height={Math.round(640 * slide.side.height / slide.side.width)} /></figure>
             <figure class="hero-main"><img src={thumbOf(slide.main.src)} alt={slide.name + " de Studio Ohana"} width={slide.main.width} height={slide.main.height} fetchpriority={index === 0 ? "high" : "auto"} /></figure>
           </div>
         ))}
@@ -64,7 +59,7 @@ const year = new Date().getFullYear();
 
     <section class="section catalog" id="catalogo" aria-labelledby="catalog-title">
       <header class="section-head" data-reveal>
-        <h2 id="catalog-title">Nuestros <em>productos</em></h2>
+        <h2 id="catalog-title">Catálogo</h2>
       </header>
 
       <div class="catalog-grid">
@@ -102,14 +97,11 @@ const year = new Date().getFullYear();
       </section>
     )}
 
-    <section class="section faq" id="preguntas" aria-labelledby="faq-title">
-      <header class="section-head faq-head" data-reveal>
-        <h2 id="faq-title">Preguntas frecuentes</h2>
-      </header>
+    <section class="section faq" id="preguntas" aria-label="Preguntas frecuentes">
       <div class="faq-list">
         {faq.map((item) => (
           <details class="faq-item" name="preguntas" data-reveal>
-            <summary><span>{item.q}</span><span class="faq-icon" aria-hidden="true"><Plus size={18} /></span></summary>
+            <summary><span>{item.q}</span><span class="faq-icon" aria-hidden="true"><Plus size={22} /></span></summary>
             <p>{item.a}</p>
           </details>
         ))}
@@ -121,21 +113,14 @@ const year = new Date().getFullYear();
   <footer class="site-footer" id="contacto">
     <div class="footer-panel">
       <div class="footer-top">
-        <a class="footer-brand" href="#inicio" aria-label="Studio Ohana, inicio"><span class="nav-logo"><img src={data.company.logo} alt="Logo de Studio Ohana" width="2000" height="2000" loading="lazy" /></span><span>Studio Ohana</span></a>
-        <nav class="footer-links" aria-label="Secciones"><a href="#catalogo">Catálogo</a><a href="#preguntas">Preguntas frecuentes</a></nav>
-        <div class="footer-contact">
-          <a class="footer-whatsapp" href={waGeneral} target="_blank" rel="noopener noreferrer">WhatsApp <ArrowUpRight size={19} /></a>
-          <span>{phoneDisplay}</span>
-          <a href={data.company.contact.social.facebook} target="_blank" rel="noopener noreferrer">Facebook <ArrowUpRight size={15} /></a>
-        </div>
+        <a class="footer-back" href="#inicio">Volver al inicio <ArrowUpRight size={16} aria-hidden="true" /></a>
+        <nav class="footer-contact" aria-label="Contacto y redes sociales">
+          <a href={waGeneral} target="_blank" rel="noopener noreferrer">WhatsApp <ArrowUpRight size={16} aria-hidden="true" /></a>
+          <a href={data.company.contact.social.facebook} target="_blank" rel="noopener noreferrer">Facebook <ArrowUpRight size={16} aria-hidden="true" /></a>
+        </nav>
       </div>
-      <div class="footer-wordmark" aria-hidden="true">ohana</div>
-    </div>
-    <div class="footer-bottom">
-      <p>© {year} Studio Ohana</p>
-      <div class="footer-meta-actions">
+      <div class="footer-bottom">
         <a class="footer-credit" href="https://santsystems.com/" target="_blank" rel="noopener noreferrer">created by <span>santsystems.com</span></a>
-        <a href="#inicio" aria-label="Volver al inicio"><ArrowUpRight size={18} /></a>
       </div>
     </div>
   </footer>
@@ -169,16 +154,15 @@ const year = new Date().getFullYear();
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     /* Producto y título comparten el mismo cambio de estado. */
-    const heroSection = document.getElementById("inicio");
+    const heroSection = document.getElementById("personalizados");
     const heroSlides = Array.from(document.querySelectorAll<HTMLElement>("[data-hero-slide]"));
     const heroNames = Array.from(document.querySelectorAll<HTMLElement>("[data-hero-name]"));
     let heroIndex = 0;
-    let heroInView = true;
+    let heroInView = false;
     let heroTimer: ReturnType<typeof setTimeout> | undefined;
     function scheduleHero() {
       clearTimeout(heroTimer);
-      const paused = reduceMotion.matches;
-      if (paused || !heroInView || document.hidden || document.documentElement.classList.contains("has-modal")) return;
+      if (!heroInView || document.hidden || document.documentElement.classList.contains("has-modal")) return;
       heroTimer = setTimeout(() => {
         heroIndex = (heroIndex + 1) % heroSlides.length;
         [heroSlides, heroNames].forEach((elements) => elements.forEach((element, index) => {
@@ -190,7 +174,6 @@ const year = new Date().getFullYear();
       }, 4500);
     }
     document.addEventListener("visibilitychange", scheduleHero);
-    reduceMotion.addEventListener("change", scheduleHero);
     const heroObserver = new IntersectionObserver(([entry]) => { heroInView = entry.isIntersecting; scheduleHero(); }, { threshold: .2 });
     if (heroSection) heroObserver.observe(heroSection);
     scheduleHero();
@@ -297,6 +280,7 @@ const year = new Date().getFullYear();
       }));
       viewer.showModal();
       document.documentElement.classList.add("has-modal");
+      scheduleHero();
       render();
     }
 
@@ -313,7 +297,10 @@ const year = new Date().getFullYear();
     viewer?.querySelector(".viewer-prev")?.addEventListener("click", () => go(-1));
     viewer?.querySelector(".viewer-next")?.addEventListener("click", () => go(1));
     viewer?.querySelector(".viewer-close")?.addEventListener("click", () => viewer.close());
-    viewer?.addEventListener("close", () => document.documentElement.classList.remove("has-modal"));
+    viewer?.addEventListener("close", () => {
+      document.documentElement.classList.remove("has-modal");
+      scheduleHero();
+    });
     viewer?.addEventListener("click", (event) => { if (event.target === viewer) viewer.close(); });
     viewer?.addEventListener("keydown", (event) => {
       if (event.key === "ArrowRight") go(1);
