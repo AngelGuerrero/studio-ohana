@@ -2,21 +2,22 @@ import gallery from "@/data/product-gallery.json";
 import testimonialsData from "@/data/testimonials.json";
 
 export const categoryLabels: Record<string, string> = {
-  playeras: "Playeras", termos: "Termos", tazas: "Tazas", vasos: "Vasos",
-  stickers: "Stickers", viniles: "Viniles", globos: "Globos", kits: "Kits",
-  "regalos-y-arreglos": "Arreglos", cuadros: "Cuadros",
+  playeras: "Playeras", termos: "Termos", tazas: "Tazas", vasos: "Vasos", tarros: "Tarros",
+  stickers: "Stickers", viniles: "Corte a vinil", globos: "Globos", kits: "Kits",
+  "regalos-y-arreglos": "Papelería creativa", cuadros: "Cuadros",
 };
 
 // Cada colección corresponde a un solo tipo de producto.
 const collectionDefinitions = [
-  { id: "playeras", label: categoryLabels.playeras, featured: [102, 24, 40] },
+  { id: "playeras", label: categoryLabels.playeras, featured: [102, 24, 39] },
   { id: "termos", label: categoryLabels.termos, featured: [85, 86, 57] },
-  { id: "tazas", label: categoryLabels.tazas, featured: [84, 82, 81] },
+  { id: "tazas", label: categoryLabels.tazas, featured: [84, 82] },
   { id: "vasos", label: categoryLabels.vasos, featured: [90] },
-  { id: "stickers", label: categoryLabels.stickers, featured: [75, 4, 88] },
+  { id: "tarros", label: categoryLabels.tarros, featured: [96] },
+  { id: "stickers", label: categoryLabels.stickers, featured: [75, 88, 4, 5, 6, 3, 76, 79] },
   { id: "viniles", label: categoryLabels.viniles, featured: [22, 78, 100] },
-  { id: "globos", label: categoryLabels.globos, featured: [10, 12, 14] },
-  { id: "kits", label: categoryLabels.kits, featured: [15, 20, 83] },
+  { id: "globos", label: categoryLabels.globos, featured: [11, 12, 14] },
+  { id: "kits", label: categoryLabels.kits, featured: [18, 20, 83] },
   { id: "regalos-y-arreglos", label: categoryLabels["regalos-y-arreglos"], featured: [72] },
   { id: "cuadros", label: categoryLabels.cuadros, featured: [1] },
 ];
@@ -40,7 +41,7 @@ export const collections = collectionDefinitions.map((collection) => {
       src: item.src,
       thumb: thumbOf(item.src),
       label,
-      alt: `${label} personalizados por Studio Ohana, trabajo ${index + 1} de ${ordered.length}`,
+      alt: `${label} — trabajo ${index + 1} de ${ordered.length} de Studio Ohana`,
       width: item.width,
       height: item.height,
     };
@@ -52,8 +53,8 @@ export const totalWorks = gallery.length;
 
 export const heroSlides = ["termos", "playeras", "tazas"].map((category) => {
   const collection = collections.find((item) => item.id === category)!;
-  const [main, back, side] = collection.items;
-  return { name: collection.label, main, back, side };
+  const [main] = collection.items;
+  return { name: collection.label, main };
 });
 
 export type Testimonial = { src: string; alt: string; width: number; height: number; caption?: string };

@@ -45,24 +45,6 @@
     "height": 1445
   },
   {
-    "id": 9,
-    "category": "stickers",
-    "src": "/images/products/etiquetas/009-etiquetas.webp",
-    "alt": "Stickers: producto personalizado de Studio Ohana",
-    "title": "Stickers",
-    "width": 1445,
-    "height": 1088
-  },
-  {
-    "id": 10,
-    "category": "globos",
-    "src": "/images/products/globos/010-globos.webp",
-    "alt": "Globos: producto personalizado de Studio Ohana",
-    "title": "Globos",
-    "width": 1233,
-    "height": 1275
-  },
-  {
     "id": 11,
     "category": "globos",
     "src": "/images/products/globos/011-globos.webp",
@@ -90,15 +72,6 @@
     "height": 1692
   },
   {
-    "id": 15,
-    "category": "kits",
-    "src": "/images/products/kits/015-kits.webp",
-    "alt": "Kits: producto personalizado de Studio Ohana",
-    "title": "Kits",
-    "width": 1088,
-    "height": 1445
-  },
-  {
     "id": 18,
     "category": "kits",
     "src": "/images/products/kits/018-kits.webp",
@@ -106,6 +79,33 @@
     "title": "Kits",
     "width": 1312,
     "height": 1199
+  },
+  {
+    "id": 90,
+    "category": "vasos",
+    "src": "/images/products/vasos/090-vasos.webp",
+    "alt": "Vasos: producto personalizado de Studio Ohana",
+    "title": "Vasos",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "id": 91,
+    "category": "vasos",
+    "src": "/images/products/vasos/091-vasos.webp",
+    "alt": "Vasos: producto personalizado de Studio Ohana",
+    "title": "Vasos",
+    "width": 1088,
+    "height": 1445
+  },
+  {
+    "id": 92,
+    "category": "vasos",
+    "src": "/images/products/vasos/092-vasos.webp",
+    "alt": "Vasos: producto personalizado de Studio Ohana",
+    "title": "Vasos",
+    "width": 1088,
+    "height": 1445
   },
   {
     "id": 19,
@@ -252,15 +252,6 @@
     "height": 1448
   },
   {
-    "id": 40,
-    "category": "playeras",
-    "src": "/images/products/playeras/040-playeras.webp",
-    "alt": "Playeras: producto personalizado de Studio Ohana",
-    "title": "Playeras",
-    "width": 1448,
-    "height": 1086
-  },
-  {
     "id": 41,
     "category": "playeras",
     "src": "/images/products/playeras/041-playeras.webp",
@@ -288,15 +279,6 @@
     "height": 1445
   },
   {
-    "id": 45,
-    "category": "playeras",
-    "src": "/images/products/playeras/045-playeras.webp",
-    "alt": "Playeras: producto personalizado de Studio Ohana",
-    "title": "Playeras",
-    "width": 1088,
-    "height": 1445
-  },
-  {
     "id": 46,
     "category": "playeras",
     "src": "/images/products/playeras/046-playeras.webp",
@@ -306,27 +288,18 @@
     "height": 1445
   },
   {
-    "id": 48,
+    "id": 70,
     "category": "playeras",
-    "src": "/images/products/playeras/048-playeras.webp",
-    "alt": "Playeras: producto personalizado de Studio Ohana",
-    "title": "Playeras",
-    "width": 1445,
-    "height": 1088
-  },
-  {
-    "id": 49,
-    "category": "playeras",
-    "src": "/images/products/playeras/049-playeras.webp",
+    "src": "/images/products/playeras/070-playeras.webp",
     "alt": "Playeras: producto personalizado de Studio Ohana",
     "title": "Playeras",
     "width": 1088,
     "height": 1445
   },
   {
-    "id": 51,
+    "id": 49,
     "category": "playeras",
-    "src": "/images/products/playeras/051-playeras.webp",
+    "src": "/images/products/playeras/049-playeras.webp",
     "alt": "Playeras: producto personalizado de Studio Ohana",
     "title": "Playeras",
     "width": 1088,
@@ -340,15 +313,6 @@
     "title": "Playeras",
     "width": 1088,
     "height": 1445
-  },
-  {
-    "id": 53,
-    "category": "playeras",
-    "src": "/images/products/playeras/053-playeras.webp",
-    "alt": "Playeras: producto personalizado de Studio Ohana",
-    "title": "Playeras",
-    "width": 1445,
-    "height": 1088
   },
   {
     "id": 64,
@@ -459,27 +423,9 @@
     "height": 1448
   },
   {
-    "id": 68,
-    "category": "playeras",
-    "src": "/images/products/playeras/068-playeras.webp",
-    "alt": "Playeras: producto personalizado de Studio Ohana",
-    "title": "Playeras",
-    "width": 1445,
-    "height": 1088
-  },
-  {
     "id": 69,
     "category": "playeras",
     "src": "/images/products/playeras/069-playeras.webp",
-    "alt": "Playeras: producto personalizado de Studio Ohana",
-    "title": "Playeras",
-    "width": 1088,
-    "height": 1445
-  },
-  {
-    "id": 70,
-    "category": "playeras",
-    "src": "/images/products/playeras/070-playeras.webp",
     "alt": "Playeras: producto personalizado de Studio Ohana",
     "title": "Playeras",
     "width": 1088,
@@ -502,15 +448,6 @@
     "title": "Arreglos",
     "width": 1088,
     "height": 1445
-  },
-  {
-    "id": 74,
-    "category": "stickers",
-    "src": "/images/products/stickers/074-stickers.webp",
-    "alt": "Stickers: producto personalizado de Studio Ohana",
-    "title": "Stickers",
-    "width": 1445,
-    "height": 1088
   },
   {
     "id": 75,
@@ -565,15 +502,6 @@
     "title": "Stickers",
     "width": 1445,
     "height": 1088
-  },
-  {
-    "id": 81,
-    "category": "tazas",
-    "src": "/images/products/tazas/081-tazas.webp",
-    "alt": "Tazas: producto personalizado de Studio Ohana",
-    "title": "Tazas",
-    "width": 1088,
-    "height": 1445
   },
   {
     "id": 82,
@@ -639,33 +567,6 @@
     "height": 1446
   },
   {
-    "id": 90,
-    "category": "vasos",
-    "src": "/images/products/vasos/090-vasos.webp",
-    "alt": "Vasos: producto personalizado de Studio Ohana",
-    "title": "Vasos",
-    "width": 1024,
-    "height": 1536
-  },
-  {
-    "id": 91,
-    "category": "vasos",
-    "src": "/images/products/vasos/091-vasos.webp",
-    "alt": "Vasos: producto personalizado de Studio Ohana",
-    "title": "Vasos",
-    "width": 1088,
-    "height": 1445
-  },
-  {
-    "id": 92,
-    "category": "vasos",
-    "src": "/images/products/vasos/092-vasos.webp",
-    "alt": "Vasos: producto personalizado de Studio Ohana",
-    "title": "Vasos",
-    "width": 1088,
-    "height": 1445
-  },
-  {
     "id": 93,
     "category": "vasos",
     "src": "/images/products/vasos/093-vasos.webp",
@@ -684,31 +585,13 @@
     "height": 1445
   },
   {
-    "id": 95,
-    "category": "vasos",
-    "src": "/images/products/vasos/095-vasos.webp",
-    "alt": "Vasos: producto personalizado de Studio Ohana",
-    "title": "Vasos",
-    "width": 1088,
-    "height": 1445
-  },
-  {
     "id": 96,
-    "category": "vasos",
+    "category": "tarros",
     "src": "/images/products/vasos/096-vasos.webp",
-    "alt": "Vasos: producto personalizado de Studio Ohana",
-    "title": "Vasos",
+    "alt": "Tarro personalizado de Studio Ohana",
+    "title": "Tarros",
     "width": 1048,
     "height": 1501
-  },
-  {
-    "id": 97,
-    "category": "vasos",
-    "src": "/images/products/vasos/097-vasos.webp",
-    "alt": "Vasos: producto personalizado de Studio Ohana",
-    "title": "Vasos",
-    "width": 1791,
-    "height": 878
   },
   {
     "id": 98,
@@ -732,15 +615,6 @@
     "id": 100,
     "category": "viniles",
     "src": "/images/products/vinilos-textiles/100-vinilos-textiles.webp",
-    "alt": "Viniles: producto personalizado de Studio Ohana",
-    "title": "Viniles",
-    "width": 1088,
-    "height": 1445
-  },
-  {
-    "id": 101,
-    "category": "viniles",
-    "src": "/images/products/vinilos-textiles/101-vinilos-textiles.webp",
     "alt": "Viniles: producto personalizado de Studio Ohana",
     "title": "Viniles",
     "width": 1088,
