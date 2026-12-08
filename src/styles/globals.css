@@ -89,9 +89,13 @@ h2 { font-size: clamp(36px, 4.6vw, 60px); }
   display: block;
   width: 100%;
   height: auto;
+  transform: perspective(760px) rotateX(var(--logo-tilt-x, 0deg)) rotateY(var(--logo-tilt-y, 0deg));
 }
 @media (prefers-reduced-motion: no-preference) {
-  .brand-hero img { animation: brand-fade-in 1100ms ease-out both; }
+  .brand-hero img {
+    animation: brand-fade-in 1100ms ease-out both;
+    transition: transform 280ms ease-out;
+  }
 }
 @keyframes brand-fade-in {
   from { opacity: 0; }

@@ -153,6 +153,24 @@ const galleryPayload = {
     const payload = JSON.parse(document.getElementById("gallery-data")?.textContent ?? "{}") as { site: string; whatsapp: string; collections: Record<string, Gallery>; testimonials: Gallery };
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+    const brandHero = document.getElementById("inicio");
+    const brandTitle = document.getElementById("brand-title");
+    if (brandHero && brandTitle) {
+      const resetLogo = () => {
+        brandTitle.style.removeProperty("--logo-tilt-x");
+        brandTitle.style.removeProperty("--logo-tilt-y");
+      };
+      brandHero.addEventListener("pointermove", (event) => {
+        if (event.pointerType !== "mouse") return;
+        const bounds = brandHero.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width - .5;
+        const y = (event.clientY - bounds.top) / bounds.height - .5;
+        brandTitle.style.setProperty("--logo-tilt-x", `${-y * 36}deg`);
+        brandTitle.style.setProperty("--logo-tilt-y", `${x * 48}deg`);
+      });
+      brandHero.addEventListener("pointerleave", resetLogo);
+    }
+
     /* Producto y título comparten el mismo cambio de estado. */
     const heroSection = document.getElementById("personalizados");
     const heroSlides = Array.from(document.querySelectorAll<HTMLElement>("[data-hero-slide]"));
